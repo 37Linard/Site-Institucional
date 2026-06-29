@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área do Paciente — Instituto Médico Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" style="position:relative;">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-name">Instituto Médico Planalto</span>
+        <span class="nav-logo-tag">Brasília – DF</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Site</a></li>
+        <li><a href="agendar.html" class="btn btn-gold nav-cta">Nova Consulta</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-label">Área do Paciente</span>
+    <h1>Olá, <span id="nomeHeader">Paciente</span></h1>
+    <p>Gerencie suas consultas e dados cadastrais.</p>
+  </div>
+
+  <div class="page-content">
+    <div class="patient-grid">
+
+      <!-- Sidebar -->
+      <aside class="patient-sidebar">
+        <div class="patient-avatar" id="avatarLetra">?</div>
+        <div class="patient-name" id="sidebarNome">—</div>
+        <div class="patient-cpf" id="sidebarCpf">—</div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-link active" data-panel="consultas">
+            <i class="fa-regular fa-calendar-check"></i> Minhas Consultas
+          </div>
+          <div class="sidebar-link" data-panel="perfil">
+            <i class="fa-regular fa-user"></i> Meu Perfil
+          </div>
+          <a href="agendar.html" class="sidebar-link">
+            <i class="fa-solid fa-plus"></i> Agendar Consulta
+          </a>
+          <div class="sidebar-link logout" id="btnLogout">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main panels -->
+      <main class="patient-main">
+
+        <!-- Consultas panel -->
+        <div class="panel" id="panelConsultas">
+          <div class="panel-title">
+            <i class="fa-regular fa-calendar-check"></i>
+            Minhas Consultas
+          </div>
+          <div id="consultasList"></div>
+        </div>
+
+        <!-- Perfil panel (hidden by default) -->
+        <div class="panel" id="panelPerfil" style="display:none;">
+          <div class="panel-title">
+            <i class="fa-regular fa-user"></i>
+            Meu Perfil
+          </div>
+          <div id="perfilInfo"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/agendamento.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+
+    // Populate header and sidebar
+    document.getElementById('nomeHeader').textContent = user.nome.split(' ')[0];
+    document.getElementById('sidebarNome').textContent = user.nome;
+    document.getElementById('sidebarCpf').textContent = user.cpf;
+    document.getElementById('avatarLetra').textContent = user.nome.charAt(0).toUpperCase();
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', logout);
+
+    // Panel navigation
+    document.querySelectorAll('.sidebar-link[data-panel]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.getElementById('panelConsultas').style.display = 'none';
+        document.getElementById('panelPerfil').style.display = 'none';
+        const target = link.dataset.panel;
+        if (target === 'consultas') {
+          document.getElementById('panelConsultas').style.display = '';
+          renderConsultas();
+        } else if (target === 'perfil') {
+          document.getElementById('panelPerfil').style.display = '';
+          renderPerfil();
+        }
+      });
+    });
+
+    // Render appointments
+    function renderConsultas() {
+      const list = document.getElementById('consultasList');
+      const consultas = getConsultasByUser(user.cpf);
+
+      if (!consultas.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-regular fa-calendar-xmark"></i>
+            <p>Nenhuma consulta encontrada.<br><a href="agendar.html" style="color:var(--gold-dark);font-weight:600;">Agendar agora →</a></p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = consultas.map(c => {
+        const [y, m, d] = c.data.split('-');
+        const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+        const cancelBtn = c.status === 'confirmada'
+          ? `<button class="btn-cancelar" onclick="cancelar('${c.id}')"><i class="fa-solid fa-xmark"></i> Cancelar</button>`
+          : '';
+        return `
+          <div class="consulta-card">
+            <div class="consulta-date-box">
+              <div class="consulta-day">${d}</div>
+              <div class="consulta-month">${meses[parseInt(m)-1]}</div>
+            </div>
+            <div class="consulta-info">
+              <div class="consulta-espec">${c.especialidade}</div>
+              <div class="consulta-medico">${c.medico}</div>
+              <div class="consulta-horario"><i class="fa-regular fa-clock"></i> ${c.horario} · ${c.tipo}</div>
+            </div>
+            <div class="consulta-actions">
+              ${statusBadge(c.status)}
+              ${cancelBtn}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function cancelar(id) {
+      if (!confirm('Cancelar esta consulta?')) return;
+      cancelarConsulta(id, user.cpf);
+      renderConsultas();
+    }
+
+    // Render profile
+    function renderPerfil() {
+      document.getElementById('perfilInfo').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div><div style="font-size:.78rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">NOME</div><div>${user.nome}</div></div>
+          <div><div style="font-size:.78rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">CPF</div><div>${user.cpf}</div></div>
+          <div><div style="font-size:.78rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">E-MAIL</div><div>${user.email}</div></div>
+          <div><div style="font-size:.78rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">TELEFONE</div><div>${user.telefone}</div></div>
+          <div><div style="font-size:.78rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">CADASTRADO EM</div><div>${new Date(user.criadoEm).toLocaleDateString('pt-BR')}</div></div>
+        </div>`;
+    }
+
+    renderConsultas();
+  </script>
+</body>
+</html>

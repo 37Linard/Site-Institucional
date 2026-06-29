@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Instituto Médico Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" style="position:relative;">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-name">Instituto Médico Planalto</span>
+        <span class="nav-logo-tag">Brasília – DF</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#especialidades" class="nav-link">Especialidades</a></li>
+        <li><a href="index.html#contato" class="nav-link">Contato</a></li>
+        <li><a href="cadastro.html" class="btn btn-gold nav-cta">Criar Conta</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="auth-logo-name">Instituto Médico Planalto</span>
+        <span class="auth-logo-tag">Área do Paciente</span>
+      </div>
+
+      <h1 class="auth-title">Bem-vindo de volta</h1>
+      <p class="auth-subtitle">Acesse para ver suas consultas e agendar atendimentos.</p>
+
+      <div class="alert alert-error" id="alertError"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="cpf">CPF <span>*</span></label>
+          <input class="form-input" type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="username" />
+          <div class="form-error" id="errCpf">CPF inválido.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="senha">Senha <span>*</span></label>
+          <input class="form-input" type="password" id="senha" placeholder="••••••••" autocomplete="current-password" />
+          <div class="form-error" id="errSenha">Informe sua senha.</div>
+        </div>
+
+        <button type="submit" class="btn btn-navy btn-full" style="margin-top:8px;">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Entrar
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Ainda não tem conta? <a href="cadastro.html">Criar conta grátis</a>
+      </div>
+      <div class="auth-footer" style="margin-top:8px;">
+        <a href="index.html">← Voltar para o site</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (isLoggedIn()) window.location.href = 'area-paciente.html';
+
+    const cpfInput = document.getElementById('cpf');
+    cpfInput.addEventListener('input', () => { cpfInput.value = formatCPF(cpfInput.value); });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const cpf = cpfInput.value.trim();
+      const senha = document.getElementById('senha').value;
+      let ok = true;
+
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('visible'));
+      document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+
+      if (cpf.length < 14) {
+        document.getElementById('errCpf').classList.add('visible');
+        cpfInput.classList.add('error');
+        ok = false;
+      }
+      if (!senha) {
+        document.getElementById('errSenha').classList.add('visible');
+        document.getElementById('senha').classList.add('error');
+        ok = false;
+      }
+      if (!ok) return;
+
+      const result = login(cpf, senha);
+      if (!result.ok) {
+        const alert = document.getElementById('alertError');
+        alert.textContent = result.msg;
+        alert.classList.add('visible');
+        return;
+      }
+
+      const redirect = new URLSearchParams(window.location.search).get('redirect');
+      window.location.href = redirect || 'area-paciente.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — Instituto Médico Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" style="position:relative;">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-name">Instituto Médico Planalto</span>
+        <span class="nav-logo-tag">Brasília – DF</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="login.html" class="nav-link">Já tenho conta</a></li>
+        <li><a href="index.html" class="btn btn-gold nav-cta">Voltar ao site</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper" style="padding-top:40px;padding-bottom:60px;">
+    <div class="auth-card" style="max-width:520px;">
+      <div class="auth-logo">
+        <span class="auth-logo-name">Instituto Médico Planalto</span>
+        <span class="auth-logo-tag">Criar conta de paciente</span>
+      </div>
+
+      <h1 class="auth-title">Crie sua conta</h1>
+      <p class="auth-subtitle">Gerencie suas consultas, histórico e agendamentos.</p>
+
+      <div class="alert alert-error" id="alertError"></div>
+      <div class="alert alert-success" id="alertSuccess"></div>
+
+      <form id="cadastroForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="nome">Nome completo <span>*</span></label>
+          <input class="form-input" type="text" id="nome" placeholder="Seu nome completo" />
+          <div class="form-error" id="errNome">Informe seu nome completo.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="cpf">CPF <span>*</span></label>
+            <input class="form-input" type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" />
+            <div class="form-error" id="errCpf">CPF inválido.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefone">Telefone <span>*</span></label>
+            <input class="form-input" type="text" id="telefone" placeholder="(61) 9 0000-0000" maxlength="15" />
+            <div class="form-error" id="errTelefone">Informe o telefone.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail <span>*</span></label>
+          <input class="form-input" type="email" id="email" placeholder="seu@email.com" />
+          <div class="form-error" id="errEmail">E-mail inválido.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="senha">Senha <span>*</span></label>
+            <input class="form-input" type="password" id="senha" placeholder="Mínimo 6 caracteres" />
+            <div class="form-error" id="errSenha">Mínimo 6 caracteres.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirma">Confirmar senha <span>*</span></label>
+            <input class="form-input" type="password" id="confirma" placeholder="Repita a senha" />
+            <div class="form-error" id="errConfirma">As senhas não coincidem.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-navy btn-full" style="margin-top:8px;">
+          <i class="fa-solid fa-user-plus"></i>
+          Criar conta
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Já tem conta? <a href="login.html">Entrar</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (isLoggedIn()) window.location.href = 'area-paciente.html';
+
+    const cpfInput = document.getElementById('cpf');
+    const telInput = document.getElementById('telefone');
+    cpfInput.addEventListener('input', () => { cpfInput.value = formatCPF(cpfInput.value); });
+    telInput.addEventListener('input', () => { telInput.value = formatTelefone(telInput.value); });
+
+    document.getElementById('cadastroForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('visible'));
+      document.querySelectorAll('.form-input').forEach(el => el.classList.remove('error'));
+      document.getElementById('alertError').classList.remove('visible');
+
+      const nome = document.getElementById('nome').value.trim();
+      const cpf = cpfInput.value.trim();
+      const telefone = telInput.value.trim();
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value;
+      const confirma = document.getElementById('confirma').value;
+      let ok = true;
+
+      const fail = (fieldId, errId) => {
+        document.getElementById(fieldId).classList.add('error');
+        document.getElementById(errId).classList.add('visible');
+        ok = false;
+      };
+
+      if (nome.split(' ').length < 2) fail('nome', 'errNome');
+      if (cpf.length < 14) fail('cpf', 'errCpf');
+      if (telefone.length < 14) fail('telefone', 'errTelefone');
+      if (!email.includes('@')) fail('email', 'errEmail');
+      if (senha.length < 6) fail('senha', 'errSenha');
+      if (senha !== confirma) fail('confirma', 'errConfirma');
+      if (!ok) return;
+
+      const result = register({ nome, cpf, email, telefone, senha });
+      if (!result.ok) {
+        const alert = document.getElementById('alertError');
+        alert.textContent = result.msg;
+        alert.classList.add('visible');
+        return;
+      }
+
+      window.location.href = 'area-paciente.html';
+    });
+  </script>
+</body>
+</html>

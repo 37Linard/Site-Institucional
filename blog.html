@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Instituto Médico Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" style="position:relative;">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-name">Instituto Médico Planalto</span>
+        <span class="nav-logo-tag">Brasília – DF</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Início</a></li>
+        <li><a href="index.html#especialidades" class="nav-link">Especialidades</a></li>
+        <li><a href="agendar.html" class="btn btn-gold nav-cta">Agendar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-label">Conteúdo</span>
+    <h1>Blog de Saúde</h1>
+    <p>Artigos e orientações dos nossos especialistas.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Blog</span>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <div class="blog-filters" id="filtros"></div>
+
+    <div class="blog-grid" id="blogGrid"></div>
+
+  </div>
+
+  <script src="js/blog-data.js"></script>
+  <script>
+    const filtros = document.getElementById('filtros');
+    const grid = document.getElementById('blogGrid');
+    let categoriaAtiva = 'Todos';
+
+    function renderFiltros() {
+      const cats = ['Todos', ...CATEGORIAS];
+      filtros.innerHTML = cats.map(c =>
+        `<button class="filter-btn ${c === categoriaAtiva ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      ).join('');
+      filtros.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoriaAtiva = btn.dataset.cat;
+          renderFiltros();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const artigos = categoriaAtiva === 'Todos'
+        ? ARTIGOS
+        : ARTIGOS.filter(a => a.categoria === categoriaAtiva);
+
+      grid.innerHTML = artigos.map(a => `
+        <div class="article-card">
+          <div class="article-img-placeholder">
+            <i class="fa-solid fa-newspaper"></i>
+          </div>
+          <div class="article-body">
+            <div class="article-cat">${a.categoria}</div>
+            <div class="article-title">${a.titulo}</div>
+            <div class="article-resumo">${a.resumo}</div>
+            <div class="article-meta">
+              <span><i class="fa-regular fa-user"></i> ${a.autor.split(' ').slice(0,2).join(' ')}</span>
+              <a href="artigo.html?id=${a.id}" class="article-read-link">
+                Ler artigo <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderFiltros();
+    renderGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendar Consulta — Instituto Médico Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <style>
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .time-btn {
+      padding: 10px 6px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition);
+      color: var(--text);
+    }
+    .time-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .time-btn.selected { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      counter-reset: step;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gray-200);
+      transition: all var(--transition);
+    }
+    .step.active { color: var(--navy); border-color: var(--navy); }
+    .step.done { color: var(--gold-dark); border-color: var(--gold); }
+    .success-box {
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2rem; color: #166534;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" style="position:relative;">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-name">Instituto Médico Planalto</span>
+        <span class="nav-logo-tag">Brasília – DF</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="area-paciente.html" class="nav-link">Minha Área</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="page-header-label">Agendamento</span>
+    <h1>Agendar Consulta</h1>
+    <p>Preencha os dados abaixo para confirmar seu atendimento.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Agendar</span>
+    </div>
+  </div>
+
+  <div class="page-content" style="max-width:680px;">
+
+    <div class="step-indicator">
+      <div class="step active" id="step1">1. Especialidade</div>
+      <div class="step" id="step2">2. Data e Horário</div>
+      <div class="step" id="step3">3. Confirmação</div>
+    </div>
+
+    <div class="panel" id="formPanel">
+      <div class="alert alert-error" id="alertError"></div>
+
+      <!-- Step 1 -->
+      <div id="formStep1">
+        <div class="panel-title"><i class="fa-solid fa-stethoscope"></i> Escolha a especialidade</div>
+
+        <div class="form-group">
+          <label class="form-label" for="tipo">Tipo de atendimento <span>*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-input form-select" id="tipo">
+              <option value="">Selecione...</option>
+              <option value="Consulta Presencial">Consulta Presencial</option>
+              <option value="Telemedicina">Telemedicina</option>
+              <option value="Retorno">Retorno</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="especialidade">Especialidade <span>*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-input form-select" id="especialidade">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="medico">Médico(a) <span>*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-input form-select" id="medico" disabled>
+              <option value="">Selecione a especialidade primeiro</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-navy" id="btnStep1">
+          Próximo <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="formStep2" style="display:none;">
+        <div class="panel-title"><i class="fa-regular fa-calendar"></i> Escolha a data e horário</div>
+
+        <div class="form-group">
+          <label class="form-label" for="data">Data <span>*</span></label>
+          <input class="form-input" type="date" id="data" />
+          <div class="form-hint">Atendimento Seg–Sex: 7h–18h | Sáb: 7h–13h</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Horário disponível <span>*</span></label>
+          <div class="time-grid" id="timeGrid"><p style="color:var(--text-light);font-size:.88rem;">Selecione uma data para ver os horários.</p></div>
+          <input type="hidden" id="horarioSelecionado" />
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px;">
+          <button class="btn btn-outline" id="btnBackStep1" style="color:var(--navy);border-color:var(--gray-200);">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn btn-navy" id="btnStep2">
+            Próximo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm -->
+      <div id="formStep3" style="display:none;">
+        <div class="panel-title"><i class="fa-solid fa-check-circle"></i> Confirmar agendamento</div>
+
+        <div id="resumoAgendamento" style="background:var(--off-white);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;font-size:.92rem;line-height:2;"></div>
+
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-outline" id="btnBackStep2" style="color:var(--navy);border-color:var(--gray-200);">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button class="btn btn-gold" id="btnConfirmar">
+            <i class="fa-solid fa-calendar-check"></i> Confirmar Consulta
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="panel" id="successPanel" style="display:none;">
+      <div class="success-box">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h2 style="color:var(--navy);margin-bottom:8px;">Consulta agendada!</h2>
+        <p style="color:var(--text-light);margin-bottom:8px;" id="successId"></p>
+        <p style="color:var(--text-light);font-size:.9rem;margin-bottom:28px;">Você receberá uma confirmação. Em caso de dúvidas, ligue para (61) 3000-0000.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="area-paciente.html" class="btn btn-navy">Ver minhas consultas</a>
+          <a href="agendar.html" class="btn btn-outline" style="color:var(--navy);border-color:var(--gray-200);">Agendar outra</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/agendamento.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+
+    // Populate especialidades
+    const espSelect = document.getElementById('especialidade');
+    ESPECIALIDADES.forEach(e => {
+      const opt = document.createElement('option');
+      opt.value = e.nome;
+      opt.textContent = e.nome;
+      espSelect.appendChild(opt);
+    });
+
+    espSelect.addEventListener('change', () => {
+      const medicoSelect = document.getElementById('medico');
+      const espec = ESPECIALIDADES.find(e => e.nome === espSelect.value);
+      medicoSelect.innerHTML = '<option value="">Selecione...</option>';
+      if (espec) {
+        medicoSelect.disabled = false;
+        espec.medicos.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m; opt.textContent = m;
+          medicoSelect.appendChild(opt);
+        });
+      } else {
+        medicoSelect.disabled = true;
+        medicoSelect.innerHTML = '<option value="">Selecione a especialidade primeiro</option>';
+      }
+    });
+
+    // Date min = tomorrow
+    const dataInput = document.getElementById('data');
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    dataInput.min = tomorrow.toISOString().split('T')[0];
+
+    dataInput.addEventListener('change', () => {
+      const medico = document.getElementById('medico').value;
+      const data = dataInput.value;
+      if (!data) return;
+      const horarios = getHorariosDisponiveis(data, medico);
+      const grid = document.getElementById('timeGrid');
+      document.getElementById('horarioSelecionado').value = '';
+      if (!horarios.length) {
+        grid.innerHTML = '<p style="color:var(--error);font-size:.88rem;">Sem horários disponíveis nesta data.</p>';
+        return;
+      }
+      grid.innerHTML = horarios.map(h =>
+        `<button class="time-btn" data-time="${h}" type="button">${h}</button>`
+      ).join('');
+      grid.querySelectorAll('.time-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('horarioSelecionado').value = btn.dataset.time;
+        });
+      });
+    });
+
+    function showAlert(msg) {
+      const el = document.getElementById('alertError');
+      el.textContent = msg; el.classList.add('visible');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function hideAlert() { document.getElementById('alertError').classList.remove('visible'); }
+
+    // Step navigation
+    document.getElementById('btnStep1').addEventListener('click', () => {
+      hideAlert();
+      if (!document.getElementById('tipo').value) return showAlert('Selecione o tipo de atendimento.');
+      if (!document.getElementById('especialidade').value) return showAlert('Selecione a especialidade.');
+      if (!document.getElementById('medico').value) return showAlert('Selecione o médico(a).');
+      document.getElementById('formStep1').style.display = 'none';
+      document.getElementById('formStep2').style.display = '';
+      document.getElementById('step1').classList.replace('active', 'done');
+      document.getElementById('step2').classList.add('active');
+    });
+
+    document.getElementById('btnBackStep1').addEventListener('click', () => {
+      document.getElementById('formStep2').style.display = 'none';
+      document.getElementById('formStep1').style.display = '';
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step1').classList.replace('done', 'active');
+    });
+
+    document.getElementById('btnStep2').addEventListener('click', () => {
+      hideAlert();
+      if (!dataInput.value) return showAlert('Selecione uma data.');
+      if (!document.getElementById('horarioSelecionado').value) return showAlert('Selecione um horário.');
+      const [y, m, d] = dataInput.value.split('-');
+      const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+      document.getElementById('resumoAgendamento').innerHTML = `
+        <strong>Paciente:</strong> ${user.nome}<br>
+        <strong>Tipo:</strong> ${document.getElementById('tipo').value}<br>
+        <strong>Especialidade:</strong> ${document.getElementById('especialidade').value}<br>
+        <strong>Médico(a):</strong> ${document.getElementById('medico').value}<br>
+        <strong>Data:</strong> ${d} de ${meses[parseInt(m)-1]} de ${y}<br>
+        <strong>Horário:</strong> ${document.getElementById('horarioSelecionado').value}
+      `;
+      document.getElementById('formStep2').style.display = 'none';
+      document.getElementById('formStep3').style.display = '';
+      document.getElementById('step2').classList.replace('active', 'done');
+      document.getElementById('step3').classList.add('active');
+    });
+
+    document.getElementById('btnBackStep2').addEventListener('click', () => {
+      document.getElementById('formStep3').style.display = 'none';
+      document.getElementById('formStep2').style.display = '';
+      document.getElementById('step3').classList.remove('active');
+      document.getElementById('step2').classList.replace('done', 'active');
+    });
+
+    document.getElementById('btnConfirmar').addEventListener('click', () => {
+      const result = agendarConsulta({
+        cpf: user.cpf,
+        paciente: user.nome,
+        especialidade: document.getElementById('especialidade').value,
+        medico: document.getElementById('medico').value,
+        data: dataInput.value,
+        horario: document.getElementById('horarioSelecionado').value,
+        tipo: document.getElementById('tipo').value,
+      });
+      if (!result.ok) return showAlert(result.msg);
+      document.getElementById('formPanel').style.display = 'none';
+      document.getElementById('successPanel').style.display = '';
+      document.getElementById('successId').textContent = 'Protocolo: ' + result.id;
+    });
+  </script>
+</body>
+</html>

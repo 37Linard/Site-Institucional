@@ -25,9 +25,10 @@
         <li><a href="#sobre" class="nav-link">Sobre</a></li>
         <li><a href="#especialidades" class="nav-link">Especialidades</a></li>
         <li><a href="#equipe" class="nav-link">Equipe</a></li>
-        <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
         <li><a href="#contato" class="nav-link">Contato</a></li>
-        <li><a href="#agendar" class="btn btn-gold nav-cta">Agendar Consulta</a></li>
+        <li><a href="login.html" class="nav-link">Área do Paciente</a></li>
+        <li><a href="agendar.html" class="btn btn-gold nav-cta">Agendar Consulta</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -268,52 +269,50 @@
         <span class="section-label">Depoimentos</span>
         <h2 class="section-title">O que nossos pacientes dizem</h2>
       </div>
-      <div class="depo-grid">
-        <div class="depo-card">
-          <div class="depo-stars">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
+      <div class="depo-carousel">
+        <div class="depo-track" id="depoTrack">
+          <!-- Slide 1 -->
+          <div class="depo-slide">
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"Atendimento excepcional. O Dr. Carlos foi extremamente atencioso e explicou tudo com clareza. Me senti muito bem cuidada."</p>
+              <div class="depo-autor"><div class="depo-avatar">M</div><div><div class="depo-nome">Maria Fernandes</div><div class="depo-cidade">Asa Norte, DF</div></div></div>
+            </div>
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"Estrutura moderna, equipe qualificada e agendamento fácil. Recomendo o Instituto Planalto para toda a família."</p>
+              <div class="depo-autor"><div class="depo-avatar">J</div><div><div class="depo-nome">João Henrique</div><div class="depo-cidade">Lago Sul, DF</div></div></div>
+            </div>
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"Levo minha filha aqui desde que nasceu. A Dra. Fernanda é maravilhosa, paciente e muito competente. Confiança total."</p>
+              <div class="depo-autor"><div class="depo-avatar">P</div><div><div class="depo-nome">Patrícia Alves</div><div class="depo-cidade">Taguatinga, DF</div></div></div>
+            </div>
           </div>
-          <p class="depo-texto">"Atendimento excepcional. O Dr. Carlos foi extremamente atencioso e explicou tudo com clareza. Me senti muito bem cuidada."</p>
-          <div class="depo-autor">
-            <div class="depo-avatar">M</div>
-            <div>
-              <div class="depo-nome">Maria Fernandes</div>
-              <div class="depo-cidade">Asa Norte, DF</div>
+          <!-- Slide 2 -->
+          <div class="depo-slide">
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"Agendei online em 2 minutos e fui atendido no horário marcado. Raridade em Brasília. Excelente experiência!"</p>
+              <div class="depo-autor"><div class="depo-avatar">R</div><div><div class="depo-nome">Roberto Castilho</div><div class="depo-cidade">Águas Claras, DF</div></div></div>
+            </div>
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"A Dra. Ana Paula é incrível. Diagnóstico preciso, tratamento eficaz. Minha família só vem aqui."</p>
+              <div class="depo-autor"><div class="depo-avatar">C</div><div><div class="depo-nome">Carla Novaes</div><div class="depo-cidade">Sudoeste, DF</div></div></div>
+            </div>
+            <div class="depo-card">
+              <div class="depo-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="depo-texto">"Fiz a telemedicina e ficou ótimo. Comodidade total sem abrir mão da qualidade. Vale muito!"</p>
+              <div class="depo-autor"><div class="depo-avatar">L</div><div><div class="depo-nome">Luciana Matos</div><div class="depo-cidade">Gama, DF</div></div></div>
             </div>
           </div>
         </div>
-        <div class="depo-card">
-          <div class="depo-stars">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="depo-texto">"Estrutura moderna, equipe qualificada e agendamento fácil. Recomendo o Instituto Planalto para toda a família."</p>
-          <div class="depo-autor">
-            <div class="depo-avatar">J</div>
-            <div>
-              <div class="depo-nome">João Henrique</div>
-              <div class="depo-cidade">Lago Sul, DF</div>
-            </div>
-          </div>
-        </div>
-        <div class="depo-card">
-          <div class="depo-stars">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-          </div>
-          <p class="depo-texto">"Levo minha filha aqui desde que nasceu. A Dra. Fernanda é maravilhosa, paciente e muito competente. Confiança total."</p>
-          <div class="depo-autor">
-            <div class="depo-avatar">P</div>
-            <div>
-              <div class="depo-nome">Patrícia Alves</div>
-              <div class="depo-cidade">Taguatinga, DF</div>
-            </div>
-          </div>
-        </div>
+      </div>
+      <div class="depo-controls">
+        <button class="depo-btn" id="depoPrev"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="depo-dots" id="depoDots"></div>
+        <button class="depo-btn" id="depoNext"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
   </section>
@@ -418,7 +417,8 @@
         <ul>
           <li><a href="#sobre">Sobre nós</a></li>
           <li><a href="#equipe">Nossa equipe</a></li>
-          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="blog.html">Blog de Saúde</a></li>
+          <li><a href="area-paciente.html">Área do Paciente</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </div>
