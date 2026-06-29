@@ -1,0 +1,46 @@
+:root {
+  --navy: #1a2b4a;
+  --navy-dark: #0f1c33;
+  --navy-light: #243558;
+  --gold: #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-dark: #a8892f;
+  --white: #ffffff;
+  --off-white: #f8f9fc;
+  --gray-100: #f1f3f8;
+  --gray-200: #e2e6ee;
+  --gray-400: #9aa3b5;
+  --gray-700: #3d4a5c;
+  --text: #1e2535;
+  --text-light: #5a6478;
+  --error: #e53e3e;
+  --success: #38a169;
+
+  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  --gradient-navy: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(15,28,51,0.92) 0%, rgba(26,43,74,0.85) 100%);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(26,43,74,0.08);
+  --shadow-md: 0 4px 20px rgba(26,43,74,0.12);
+  --shadow-lg: 0 8px 40px rgba(26,43,74,0.16);
+  --shadow-gold: 0 4px 20px rgba(201,168,76,0.30);
+
+  --transition: 0.25s ease;
+
+  --font-body: 'Inter', 'Poppins', Arial, sans-serif;
+  --font-heading: 'Playfair Display', 'Merriweather', Georgia, serif;
+
+  --container-max: 1180px;
+  --section-pad: 96px 24px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 64px 20px;
+  }
+}
